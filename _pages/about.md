@@ -19,10 +19,10 @@ redirect_from:
 
 <section class="profile-hero">
   <img class="profile-hero__pet" src="/images/kkk.png" alt="" aria-hidden="true">
-  <div class="profile-hero__eyebrow">LLM Agents · Computer Architecture · AI for EDA</div>
+  <div class="profile-hero__eyebrow">Silicon · Systems · Agents · AI for Hardware</div>
   <h1 class="profile-hero__name">Yangbo Wei <span>韦杨波</span></h1>
   <p class="profile-hero__summary">I am a second-year Ph.D. student in the School of Electronic Information and Electrical Engineering, Shanghai Jiao Tong University (SJTU), and the School of Computer Science, Eastern Institute of Technology, supervised by <a href="https://scholar.google.com/citations?hl=zh-CN&user=n_N-PJkAAAAJ&view_op=list_works">Prof. Lei He (IEEE Fellow)</a>. Prior to my journey in SJTU, I obtained my B.Sc. degree from Southeast University (SEU) in 2024.</p>
-  <p class="profile-hero__focus">My research explores agentic and efficient AI systems across reasoning, hardware acceleration, LLM serving, and electronic design automation.</p>
+  <p class="profile-hero__focus">I close the loop between AI systems and AI agents: better computing enables stronger intelligence, and stronger intelligence helps design better computing.</p>
 </section>
 
 <section class="research-grid" aria-label="Research interests">
@@ -46,6 +46,46 @@ redirect_from:
     <strong>AI for EDA</strong>
     <p>LLM agents for EDA, EDA foundation models, multi-fidelity optimization, AI4Science, and design automation intelligence.</p>
   </div>
+</section>
+
+<section class="research-narrative" aria-labelledby="research-narrative-title">
+  <header class="research-narrative__header">
+    <p class="research-narrative__kicker">Research Narrative · 2024–Present</p>
+    <h2 id="research-narrative-title">From AI Chips to Self-Improving Agents</h2>
+    <p class="research-narrative__lede">My research follows one connecting question: how can better computing systems enable more capable agents, and how can those agents, in turn, design better computing systems? I work across the full stack—from accelerator architecture and LLM serving to self-improving agents and AI-driven hardware design.</p>
+  </header>
+
+  <figure class="research-loop">
+    <a class="research-loop__image" href="{{ '/images/research-closed-loop.png' | relative_url }}" aria-label="Open the full-size research loop diagram">
+      <img src="{{ '/images/research-closed-loop.png' | relative_url }}" alt="A closed research loop connecting Silicon, Systems, Agents, and AI for Hardware." width="1672" height="941" loading="lazy" decoding="async">
+    </a>
+    <figcaption>Better systems enable stronger agents; stronger agents help design better systems.</figcaption>
+  </figure>
+
+  <div class="research-narrative__stages">
+    <article>
+      <div class="research-narrative__meta"><span>01</span><span>2024–</span></div>
+      <h3>Silicon</h3>
+      <p>I began with LLM acceleration on FPGA, ASIC, and heterogeneous architectures: expert-parallel MoE (ICCAD ’25), diffusion LLMs (ASPDAC ’26), HBM-aware multi-die systems (FPT ’25), and FPGA–GPU speculative decoding (ASPLOS ’26).</p>
+    </article>
+    <article>
+      <div class="research-narrative__meta"><span>02</span><span>2026–</span></div>
+      <h3>Systems</h3>
+      <p>I now optimize inference across heterogeneous environments, from mixed-vendor GPU serving with Biren and on-device, multi-vehicle inference with Geely to semantic-structured KV-cache management for long-context reasoning (ICCAD ’26).</p>
+    </article>
+    <article>
+      <div class="research-narrative__meta"><span>03</span><span>2025–</span></div>
+      <h3>Agents</h3>
+      <p>I build self-improving agent systems that evolve their own workflows, skills, tools, and reasoning strategies, including EvoMAS (ICML ’26), SkillSmith, and Mixture-of-Trees (AAAI ’26).</p>
+    </article>
+    <article>
+      <div class="research-narrative__meta"><span>04</span><span>Closing the loop</span></div>
+      <h3>AI for Hardware</h3>
+      <p>I apply these agentic capabilities back to hardware design through schematic synthesis (PCBgen, DAC ’26; PCBclaw, ICCAD ’26), Verilog generation (ASPDAC ’26), 3D-IC thermal simulation (DAC ’26), and the SmorFlux autonomous EDA agent framework.</p>
+    </article>
+  </div>
+
+  <p class="research-narrative__goal"><strong>Long-term goal.</strong> Build a self-reinforcing foundation where advances in systems and agents compound: better infrastructure produces stronger intelligence, and stronger intelligence creates better infrastructure.</p>
 </section>
 
 # 🔥 News
