@@ -56,10 +56,10 @@ redirect_from:
   </header>
 
   <figure class="research-loop">
-    <a class="research-loop__image" href="{{ '/images/research-closed-loop.png' | relative_url }}" aria-label="Open the full-size research loop diagram">
-      <img src="{{ '/images/research-closed-loop.png' | relative_url }}" alt="A closed research loop connecting Silicon, Systems, Agents, and AI for Hardware." width="1942" height="809" loading="lazy" decoding="async">
+    <a class="research-loop__image" href="{{ '/images/research-flywheel.png' | relative_url }}" aria-label="Open the full-size AI-hardware flywheel diagram">
+      <img src="{{ '/images/research-flywheel.png' | relative_url }}" alt="The AI-hardware flywheel: silicon accelerates computing systems, systems power intelligent agents, and agents automate the design of better hardware." width="1942" height="809" loading="lazy" decoding="async">
     </a>
-    <figcaption>Better systems enable stronger agents; stronger agents help design better systems.</figcaption>
+    <figcaption>Faster silicon powers scalable systems and self-improving agents; those agents then automate the design of better hardware.</figcaption>
   </figure>
 
   <div class="research-narrative__stages">
