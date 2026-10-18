@@ -253,6 +253,7 @@ redirect_from:
 
 # 🎖 Honors and Awards
 **Academic Awards**
+- *2026* **National Scholarship for Doctoral Students (Top 1%)**
 - *2026* **Travel Grant Award**, ICML 2026 (International Conference on Machine Learning)
 - *2026* **Silver Reviewer Award**, ICML 2026 (International Conference on Machine Learning)
 - *2024.05* **Best Paper Award**, ISEDA 2024 (International Symposium on Electronic Design Automation)
@@ -264,6 +265,8 @@ redirect_from:
 
 # 💼 Experience
 **Academic Service**
+- *2027* Reviewer, ICLR 2027 (International Conference on Learning Representations)
+- *2027* Reviewer, AAAI 2027 (AAAI Conference on Artificial Intelligence)
 - *2026* Reviewer, ICML 2026 (International Conference on Machine Learning)
 - *2026* Reviewer, NeurIPS 2026 (Conference on Neural Information Processing Systems)
 
