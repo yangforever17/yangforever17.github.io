@@ -7,9 +7,41 @@ const scenes = [
   ['上海の夕暮れ', 'Shanghai at Dusk', '#39336a'],
   ['流れ星', 'Shooting Star', '#001638']
 ];
-let index = 0;
-function changeScene(step) {
-  index = (index + step + scenes.length) % scenes.length;
+// Fetch only the selected scene. Keep the current art visible until the next
+// image is decoded, even when the visitor clicks several times on a slow link.
+const sceneImages = all('.frame img');
+const requests = new Map();
+let index = 0, requested = 0, revision = 0;
+function prepareScene(i) {
+  const img = sceneImages[i];
+  if (!requests.has(i)) {
+    if (img.dataset.src) img.src = img.dataset.src;
+    const pending = img.decode().catch(error => {
+      requests.delete(i);
+      throw error;
+    });
+    requests.set(i, pending);
+  }
+  return requests.get(i);
+}
+async function changeScene(step) {
+  const id = ++revision;
+  requested = (requested + step + scenes.length) % scenes.length;
+  one('#scene-status').textContent = '';
+  cover.setAttribute('aria-busy', 'true');
+  try {
+    if (requested !== index) await prepareScene(requested);
+  } catch {
+    if (id === revision) {
+      requested = index;
+      one('#scene-status').textContent = 'Scene unavailable. Please try again.';
+    }
+    return;
+  } finally {
+    if (id === revision) cover.removeAttribute('aria-busy');
+  }
+  if (id !== revision || requested === index) return;
+  index = requested;
   cover.dataset.index = index;
   all('.frame').forEach((frame, i) => frame.classList.toggle('active', index === i));
   one('.count span').textContent = String(index + 1).padStart(2,'0');
@@ -22,6 +54,24 @@ function changeScene(step) {
 }
 one('.next').onclick = () => changeScene(1);
 one('.prev').onclick = () => changeScene(-1);
+for (const [selector, step] of [['.next', 1], ['.prev', -1]]) {
+  one(selector).addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse' || navigator.connection?.saveData) return;
+    prepareScene((index + step + scenes.length) % scenes.length).catch(() => {});
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const approaching = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      if (target.dataset.portrait) target.src = target.dataset.portrait;
+      else target.classList.add('nearby');
+      approaching.unobserve(target);
+    }
+  }, { rootMargin: '130px 0px' });
+  all('[data-portrait], #research, footer').forEach(el => approaching.observe(el));
+}
 let start;
 cover.addEventListener('touchstart', e => {
   start = e.touches.length === 1 ? e.touches[0] : null;
